@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import { Github, Linkedin, Mail, ArrowRight, Brain, Zap, Globe } from 'lucide-react'
 import { scrollToSection } from '../utils/scroll'
@@ -66,10 +67,13 @@ export default function Hero() {
 
       <div className="section-container relative z-10 py-12 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+          {/* LEFT CONTENT */}
           <div className="animate-slide-up">
             <p className="text-primary-400 text-sm sm:text-base font-medium mb-4 animate-fade-in">
               Hi, I'm <span className="text-dark-50 font-semibold">Naga Sandeep</span>
             </p>
+
             <h1
               id="hero-title"
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark-50 leading-tight mb-6 animate-slide-up"
@@ -77,20 +81,24 @@ export default function Hero() {
             >
               Aspiring <span className="gradient-text">Software Developer</span>
             </h1>
+
             <p className="text-lg sm:text-xl text-dark-400 mb-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
               Information Technology Student at Vignan's Lara Institute of Technology and Science
             </p>
+
             <div className="h-10 mb-8 animate-slide-up" style={{ animationDelay: '300ms' }}>
               <span className="text-lg sm:text-xl font-medium text-dark-300">
                 {mounted ? displayText : 'Full-Stack Developer'}
                 <span className="relative ml-1 inline-block w-0.5 h-6 bg-primary-400 animate-blink" aria-hidden="true" />
               </span>
             </div>
+
             <p className="text-dark-300 max-w-xl mb-8 animate-slide-up" style={{ animationDelay: '400ms' }}>
               Passionate about building real-world applications with modern technologies.
               Skilled in full-stack development, problem-solving, and exploring emerging technologies
               like AI/ML and NLP to create impactful solutions.
             </p>
+
             <div className="flex flex-wrap gap-4 animate-slide-up" style={{ animationDelay: '500ms' }}>
               <button
                 onClick={() => handleCTAClick('#projects')}
@@ -99,6 +107,7 @@ export default function Hero() {
                 View Projects
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
+
               <button
                 onClick={() => handleCTAClick('#contact')}
                 className="btn-secondary"
@@ -106,6 +115,7 @@ export default function Hero() {
                 Contact Me
               </button>
             </div>
+
             <div className="flex items-center gap-6 mt-10 animate-slide-up" style={{ animationDelay: '600ms' }}>
               <a
                 href="https://github.com/Nagasandeep-star"
@@ -116,6 +126,7 @@ export default function Hero() {
               >
                 <Github className="w-6 h-6" aria-hidden="true" />
               </a>
+
               <a
                 href="https://linkedin.com/in/thiruveedula-naga-sandeep"
                 target="_blank"
@@ -125,6 +136,7 @@ export default function Hero() {
               >
                 <Linkedin className="w-6 h-6" aria-hidden="true" />
               </a>
+
               <a
                 href="mailto:nagasandeep@example.com"
                 className="text-dark-400 hover:text-primary-400 transition-colors duration-200"
@@ -135,21 +147,35 @@ export default function Hero() {
             </div>
           </div>
 
+          {/* RIGHT PROFILE IMAGE */}
           <div className="relative animate-slide-right" style={{ animationDelay: '200ms' }}>
             <div className="relative">
+
               <div className="aspect-square max-w-md mx-auto relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-purple-500/20 rounded-3xl blur-2xl" aria-hidden="true" />
+
+                <div
+                  className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-purple-500/20 rounded-3xl blur-2xl"
+                  aria-hidden="true"
+                />
+
                 <div className="relative bg-dark-900/50 backdrop-blur-md border border-dark-700 rounded-3xl p-1 shadow-2xl">
+
                   <div className="bg-dark-950 rounded-2xl aspect-square flex items-center justify-center overflow-hidden">
+
                     <img
-                      src="/profile.PNG"
+                      src="/profile.png"
                       alt="Thiruveedula Naga Sandeep"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top rounded-2xl hover:scale-105 transition-transform duration-500"
+                      onError={(e) => {
+                        console.error('Profile image failed to load:', e.target.src)
+                      }}
                     />
+
                   </div>
                 </div>
               </div>
 
+              {/* FULL STACK CARD */}
               <div className="absolute -bottom-6 -left-6 lg:-bottom-8 lg:-left-8 animate-bounce-slow" aria-hidden="true">
                 <div className="glass-dark p-4 rounded-xl shadow-xl border-primary-500/20">
                   <div className="flex items-center gap-3">
@@ -164,6 +190,7 @@ export default function Hero() {
                 </div>
               </div>
 
+              {/* AI ML CARD */}
               <div className="absolute -top-4 -right-4 lg:-top-6 lg:-right-6 animate-bounce-slow" style={{ animationDelay: '0.5s' }} aria-hidden="true">
                 <div className="glass-dark p-4 rounded-xl shadow-xl border-purple-500/20">
                   <div className="flex items-center gap-3">
@@ -178,6 +205,7 @@ export default function Hero() {
                 </div>
               </div>
 
+              {/* WEB DEVELOPMENT CARD */}
               <div className="absolute bottom-1/2 -right-10 lg:-right-12 animate-bounce-slow" style={{ animationDelay: '1s' }} aria-hidden="true">
                 <div className="glass-dark p-4 rounded-xl shadow-xl border-emerald-500/20">
                   <div className="flex items-center gap-3">
@@ -191,11 +219,13 @@ export default function Hero() {
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
       </div>
 
+      {/* SCROLL DOWN ICON */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
         <svg
           className="w-6 h-6 text-dark-500"
